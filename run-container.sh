@@ -10,6 +10,15 @@ if [[ ! -f "$RUNTIME_ENV" ]]; then
 fi
 source "$RUNTIME_ENV"
 
+
+# BUILD_ENV="${SCRIPT_DIR}/build-vars.sh"
+# if [[ ! -f "$BUILD_ENV" ]]; then
+#   echo "Error: build-vars.sh not found at ${BUILD_ENV}" >&2
+#   exit 1
+# fi
+# source "$BUILD_ENV"
+
+
 CACHE_DIR="${MODEL_CACHE_DIR:-/mnt/disk2/shared-models}"
 EPITOME_BACKEND_IMAGE="${EPITOME_BACKEND_IMAGE:-harbor.lji.org/iedb-intel/epitome-backend:latest}"
 
@@ -23,7 +32,7 @@ done
 
 mkdir -p "$CACHE_DIR"
 
-exec docker run --rm \
+exec docker run \
   --runtime=habana \
   -e HABANA_VISIBLE_DEVICES=all \
   -e OMPI_MCA_btl_vader_single_copy_mechanism=none \
