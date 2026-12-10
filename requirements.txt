@@ -3,8 +3,18 @@ openai
 langchain-community
 gradio
 docling
+onnxruntime
+nltk
+scikit-learn
+pyahocorasick
+wordfreq
+requests
+levenshtein
 
 # Pepmatch agent dependencies
 langgraph
 langchain-openai
 pepmatch
+
+# OLS agent dependencies (MRO / NCBITaxon name standardization via OLS MCP server)
+langchain-mcp-adapters
